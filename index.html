@@ -272,7 +272,7 @@
           <div><div class="step"><b>6</b>Vos coordonnées</div>
             <div class="row2">
               <div><label for="r-name">Nom</label><input id="r-name" maxlength="60" autocomplete="name"></div>
-              <div><label for="r-phone">Téléphone</label><input id="r-phone" type="tel" inputmode="tel" placeholder="(514) 555-0123" autocomplete="tel"></div>
+              <div><label for="r-phone">Téléphone</label><input id="r-phone" type="tel" inputmode="tel" placeholder="000 000-0000" autocomplete="tel"></div>
             </div></div>
           <p class="err" id="form-err"></p>
         </form>
@@ -317,6 +317,8 @@
 </div>
 
 <script>
+function qcT(t){ const h = Number(String(t).slice(0,2)), m = String(t).slice(3,5); return m === '00' ? h + ' h' : h + ' h ' + m; }
+
 /* =========================================================
    CONFIGURATION — pour un vrai client, on change seulement ça
    ========================================================= */
@@ -423,7 +425,7 @@ function renderSlots(loading){
   const out = []; let anyFree = false;
   for (let m = open * 60; m + durOf() <= close * 60; m += STEP) {
     if (isToday && m < nowMin) continue;
-    const t = hhmm(m), label = t.replace(':', ' h ');
+    const t = hhmm(m), label = qcT(t);
     const taken = team.every(b => busyOf(b.id).has(t));
     const free = team.some(b => needed(m).every(x => !busyOf(b.id).has(x)));
     if (sel.time === t && !free && !submitting) sel.time = null;
@@ -449,7 +451,7 @@ function drawRecap(){
     ${[...sel.add].map(a => { const x = ADDONS.find(y => y.id === a); return `<div class="line"><span>${x.name}</span><b>+ ${x.price} $</b></div>`; }).join('')}
     ${sel.mode === 'domicile' ? `<div class="line"><span>Déplacement à domicile</span><b>+ ${MOBILE_FEE} $</b></div>` : ''}
     <div class="line"><span>Durée</span><b>${fmtDur(durOf())}</b></div>
-    <div class="line"><span>Quand</span><b>${d ? d.toLocaleDateString('fr-CA',{weekday:'short',day:'numeric',month:'short'}) : '—'}${sel.time ? ' · ' + sel.time.replace(':',' h ') : ''}</b></div>
+    <div class="line"><span>Quand</span><b>${d ? d.toLocaleDateString('fr-CA',{weekday:'short',day:'numeric',month:'short'}) : '—'}${sel.time ? ' · ' + qcT(sel.time) : ''}</b></div>
     <div class="total"><span>Total (avant taxes)</span><span class="price">${total()} $</span></div>
     <div class="dep">Dépôt de ${DEPOSIT} $ à la réservation, déduit du total. Le reste se paie sur place.</div>
     <button class="btn" type="button" id="book-btn">Confirmer la réservation</button>
@@ -460,7 +462,7 @@ function drawRecap(){
 /* ---------- Envoi ---------- */
 $('#r-phone').addEventListener('input', e => {
   let d = e.target.value.replace(/\D/g, ''); if (d.length === 11 && d[0] === '1') d = d.slice(1); d = d.slice(0, 10);
-  e.target.value = d.length > 6 ? `(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}` : d.length > 3 ? `(${d.slice(0,3)}) ${d.slice(3)}` : d.length ? `(${d}` : '';
+  e.target.value = d.length > 6 ? `${d.slice(0,3)} ${d.slice(3,6)}-${d.slice(6)}` : d.length > 3 ? `${d.slice(0,3)} ${d.slice(3)}` : d;
   e.target.classList.remove('err');
 });
 async function submit(){
@@ -491,7 +493,7 @@ async function submit(){
     await window.book(resa);
     const d = new Date(resa.date + 'T00:00');
     $('#c-ref').textContent = '#' + resa.ref;
-    $('#c-text').textContent = `${resa.service} (${resa.vehicle}), le ${d.toLocaleDateString('fr-CA', {weekday:'long', day:'numeric', month:'long'})} à ${resa.time.replace(':', ' h ')}${resa.mode === 'À domicile' ? ', chez vous' : ', au garage'}. Total : ${resa.price} $. On vous texte le lien pour le dépôt de ${DEPOSIT} $.`;
+    $('#c-text').textContent = `${resa.service} (${resa.vehicle}), le ${d.toLocaleDateString('fr-CA', {weekday:'long', day:'numeric', month:'long'})} à ${qcT(resa.time)}${resa.mode === 'À domicile' ? ', chez vous' : ', au garage'}. Total : ${resa.price} $. On vous texte le lien pour le dépôt de ${DEPOSIT} $.`;
     $('#form').style.display = 'none'; $('#confirm').style.display = 'block';
     $('#confirm').scrollIntoView({ behavior:'smooth', block:'center' });
     sel.time = null;

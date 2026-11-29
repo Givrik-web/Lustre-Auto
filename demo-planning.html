@@ -150,6 +150,8 @@
 <div class="toast" id="toast"></div>
 
 <script type="module">
+function qcT(t){ const h = Number(String(t).slice(0,2)), m = String(t).slice(3,5); return m === '00' ? h + ' h' : h + ' h ' + m; }
+
 /* Même configuration que sur index.html */
 const firebaseConfig = {
   apiKey: "A_REMPLACER",
@@ -164,7 +166,7 @@ const DEMO = firebaseConfig.apiKey === "A_REMPLACER";
   (function seed(){
     const d0 = new Date(); const ds = n => { const d = new Date(); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
     if (localStorage.getItem('demo-auto-v') === ds(0)) return;
-    const L = [{"d": 0, "barber": "baie1", "barberName": "Baie 1", "ref": "L1A2", "name": "Kevin Lavoie", "phone": "(514) 555-0121", "service": "Complet Showroom", "options": "Poils d'animaux", "vehicle": "VUS", "mode": "Au garage", "address": "", "price": 310, "duration": 180, "time": "09:00", "slots": ["09:00", "09:30", "10:00", "10:30", "11:00", "11:30"], "status": "encours"}, {"d": 0, "barber": "baie2", "barberName": "Baie 2", "ref": "L3B4", "name": "Nadia Benali", "phone": "(514) 555-0122", "service": "Int\u00e9rieur complet", "options": "", "vehicle": "Berline / auto", "mode": "Au garage", "address": "", "price": 140, "duration": 120, "time": "10:00", "slots": ["10:00", "10:30", "11:00", "11:30"]}, {"d": 0, "barber": "mobile", "barberName": "Unit\u00e9 mobile", "ref": "L5C6", "name": "Marc-Andr\u00e9 Roy", "phone": "(514) 555-0123", "service": "C\u00e9ramique", "options": "", "vehicle": "Camion", "mode": "\u00c0 domicile", "address": "1234, rue Beaubien Est", "price": 835, "duration": 300, "time": "08:00", "slots": ["08:00", "08:30", "09:00", "09:30", "10:00", "10:30", "11:00", "11:30", "12:00", "12:30"]}, {"d": 0, "barber": "baie1", "barberName": "Baie 1", "ref": "L7D8", "name": "L\u00e9a Tremblay", "phone": "(514) 555-0124", "service": "Express", "options": "", "vehicle": "Berline / auto", "mode": "Au garage", "address": "", "price": 40, "duration": 60, "time": "13:00", "slots": ["13:00", "13:30"]}, {"d": 0, "barber": "baie2", "barberName": "Baie 2", "ref": "L9E1", "name": "Samuel C\u00f4t\u00e9", "phone": "(514) 555-0125", "service": "Express", "options": "Restauration des phares", "vehicle": "VUS", "mode": "Au garage", "address": "", "price": 104, "duration": 60, "time": "14:00", "slots": ["14:00", "14:30"]}, {"d": 1, "barber": "mobile", "barberName": "Unit\u00e9 mobile", "ref": "M2F3", "name": "Julie Gagnon", "phone": "(514) 555-0126", "service": "Int\u00e9rieur complet", "options": "Traitement d'odeurs (ozone)", "vehicle": "VUS", "mode": "\u00c0 domicile", "address": "800, boul. Saint-Laurent", "price": 241, "duration": 150, "time": "10:00", "slots": ["10:00", "10:30", "11:00", "11:30", "12:00"]}];
+    const L = [{"d": 0, "barber": "baie1", "barberName": "Baie 1", "ref": "L1A2", "name": "Kevin Lavoie", "phone": "514 555-0121", "service": "Complet Showroom", "options": "Poils d'animaux", "vehicle": "VUS", "mode": "Au garage", "address": "", "price": 310, "duration": 180, "time": "09:00", "slots": ["09:00", "09:30", "10:00", "10:30", "11:00", "11:30"], "status": "encours"}, {"d": 0, "barber": "baie2", "barberName": "Baie 2", "ref": "L3B4", "name": "Nadia Benali", "phone": "514 555-0122", "service": "Int\u00e9rieur complet", "options": "", "vehicle": "Berline / auto", "mode": "Au garage", "address": "", "price": 140, "duration": 120, "time": "10:00", "slots": ["10:00", "10:30", "11:00", "11:30"]}, {"d": 0, "barber": "mobile", "barberName": "Unit\u00e9 mobile", "ref": "L5C6", "name": "Marc-Andr\u00e9 Roy", "phone": "514 555-0123", "service": "C\u00e9ramique", "options": "", "vehicle": "Camion", "mode": "\u00c0 domicile", "address": "1234, rue Beaubien Est", "price": 835, "duration": 300, "time": "08:00", "slots": ["08:00", "08:30", "09:00", "09:30", "10:00", "10:30", "11:00", "11:30", "12:00", "12:30"]}, {"d": 0, "barber": "baie1", "barberName": "Baie 1", "ref": "L7D8", "name": "L\u00e9a Tremblay", "phone": "514 555-0124", "service": "Express", "options": "", "vehicle": "Berline / auto", "mode": "Au garage", "address": "", "price": 40, "duration": 60, "time": "13:00", "slots": ["13:00", "13:30"]}, {"d": 0, "barber": "baie2", "barberName": "Baie 2", "ref": "L9E1", "name": "Samuel C\u00f4t\u00e9", "phone": "514 555-0125", "service": "Express", "options": "Restauration des phares", "vehicle": "VUS", "mode": "Au garage", "address": "", "price": 104, "duration": 60, "time": "14:00", "slots": ["14:00", "14:30"]}, {"d": 1, "barber": "mobile", "barberName": "Unit\u00e9 mobile", "ref": "M2F3", "name": "Julie Gagnon", "phone": "514 555-0126", "service": "Int\u00e9rieur complet", "options": "Traitement d'odeurs (ozone)", "vehicle": "VUS", "mode": "\u00c0 domicile", "address": "800, boul. Saint-Laurent", "price": 241, "duration": 150, "time": "10:00", "slots": ["10:00", "10:30", "11:00", "11:30", "12:00"]}];
     localStorage.setItem('demo-auto', JSON.stringify(L.map(r => ({ ...r, date: ds(r.d), id: ds(r.d) + '_' + r.barber + '_' + r.time, status: r.status || 'confirmee', createdAt: Date.now() - 3600e3 }))));
     localStorage.setItem('demo-auto-v', ds(0));
   })();
@@ -240,7 +242,7 @@ function show(on){
     resas = list; render();
     if (fresh.length) {
       const r = list.find(x => x.id === fresh[0]), d = new Date(r.date + 'T00:00');
-      beep(); toast(`🚗 Nouvelle réservation : ${r.service} · ${r.vehicle} · ${d.toLocaleDateString('fr-CA',{weekday:'short',day:'numeric'})} ${r.time.replace(':',' h ')}`);
+      beep(); toast(`🚗 Nouvelle réservation : ${r.service} · ${r.vehicle} · ${d.toLocaleDateString('fr-CA',{weekday:'short',day:'numeric'})} ${qcT(r.time)}`);
     }
     first = false;
   });
@@ -280,12 +282,12 @@ function render(){
   }).join('');
   html += `<div class="hours" style="height:${h}px">${Array.from({length: hours[1] - hours[0] + 1}, (_, i) => `<div style="top:${i * 60 * PX}px">${hours[0] + i} h</div>`).join('')}</div>`;
   const now = new Date(), nm = now.getHours() * 60 + now.getMinutes();
-  const nowLine = day === ymd(now) && nm >= start && nm <= end ? (i => `<div class="now" data-t="${i === 0 ? hhmm(nm).replace(':','h') : ''}" style="top:${(nm - start) * PX}px"></div>`) : () => '';
+  const nowLine = day === ymd(now) && nm >= start && nm <= end ? (i => `<div class="now" data-t="${i === 0 ? qcT(hhmm(nm)) : ''}" style="top:${(nm - start) * PX}px"></div>`) : () => '';
   html += BAYS.map((b, i) => `<div class="col" style="height:${h}px">${nowLine(i)}${list.filter(r => r.barber === b.id).map(r => {
     const top = (toMin(r.time) - start) * PX, hgt = Math.max(Number(r.duration || 30) * PX - 4, 40);
     const endT = hhmm(toMin(r.time) + Number(r.duration || 30));
     return `<button class="blk ${esc(r.status)}${fresh.includes(r.id) ? ' new' : ''}${openId === r.id ? ' sel' : ''}" data-id="${esc(r.id)}" style="top:${top + 2}px;height:${hgt}px;--c:var(--c-${esc(r.status)})">
-      <span class="t">${r.time.replace(':','h')} – ${endT.replace(':','h')} · ${Number(r.price)} $</span>
+      <span class="t">${qcT(r.time)} – ${qcT(endT)} · ${Number(r.price)} $</span>
       <b>${esc(r.service)}</b>
       <small>🚗 ${esc(r.vehicle)} · ${esc(r.name)}</small>
       ${r.options ? `<small>+ ${esc(r.options)}</small>` : ''}
@@ -306,7 +308,7 @@ $('#grid').onclick = e => { const b = e.target.closest('.blk'); if (!b) return; 
 function drawSheet(r){
   const st = STATUSES.find(s => s.id === r.status) || STATUSES[0], bay = BAYS.find(b => b.id === r.barber);
   const d = new Date(r.date + 'T00:00');
-  $('#sh-title').textContent = `#${r.ref} · ${r.time.replace(':',' h ')}`;
+  $('#sh-title').textContent = `#${r.ref} · ${qcT(r.time)}`;
   $('#sh-body').innerHTML = `
     <div><span class="pill" style="--c:var(--c-${st.id})">${st.label}</span></div>
     <div>
@@ -316,7 +318,7 @@ function drawSheet(r){
       ${r.options ? `<div class="kv"><span>Options</span><b>${esc(r.options)}</b></div>` : ''}
       <div class="kv"><span>Véhicule</span><b>${esc(r.vehicle)}</b></div>
       <div class="kv"><span>Où</span><b>${esc(bay ? bay.name : r.barber)}${r.address ? '<br>' + esc(r.address) : ''}</b></div>
-      <div class="kv"><span>Quand</span><b>${d.toLocaleDateString('fr-CA',{weekday:'long',day:'numeric',month:'long'})}<br>${r.time.replace(':',' h ')} → ${hhmm(toMin(r.time) + Number(r.duration || 30)).replace(':',' h ')}</b></div>
+      <div class="kv"><span>Quand</span><b>${d.toLocaleDateString('fr-CA',{weekday:'long',day:'numeric',month:'long'})}<br>${qcT(r.time)} → ${qcT(hhmm(toMin(r.time) + Number(r.duration || 30)))}</b></div>
       <div class="kv"><span>Total</span><b>${Number(r.price)} $</b></div>
     </div>
     <div class="acts">
